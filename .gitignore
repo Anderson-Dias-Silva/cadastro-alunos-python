@@ -1,0 +1,11 @@
+# Banco de dados local (criado ao rodar o programa; contém dados, não código)
+*.db
+*.db-journal
+
+# Arquivos gerados automaticamente pelo Python
+__pycache__/
+*.pyc
+
+# Ambientes virtuais
+.venv/
+venv/
