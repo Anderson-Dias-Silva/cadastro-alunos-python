@@ -1,0 +1,10 @@
+[server]
+# Só este computador consegue abrir o site. Sem isto, o Streamlit também
+# aceita acessos de outras máquinas da mesma rede, e o app não tem login.
+address = "localhost"
+# Não pergunta um e-mail no terminal na primeira execução
+showEmailPrompt = false
+
+[browser]
+# Não envia estatísticas de uso para o Streamlit
+gatherUsageStats = false

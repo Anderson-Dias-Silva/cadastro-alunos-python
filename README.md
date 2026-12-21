@@ -1,31 +1,39 @@
 # Cadastro de Alunos em Python
 
-Sistema de cadastro de alunos que roda no terminal, feito para praticar os fundamentos de Python: listas, dicionários, funções, loops, condicionais e tratamento de erros.
+Sistema de cadastro de alunos feito para praticar Python, em três etapas: primeiro no terminal com listas e dicionários, depois com banco de dados SQLite e, por fim, com interface web em Streamlit.
 
 ## Funcionalidades
 
 - Adicionar, listar, buscar, editar e remover alunos (nome, idade e nota)
 - Calcular a média geral das notas
-- Validar as entradas: nome obrigatório, idade maior que zero e nota entre 0 e 10 (aceita `7,5` ou `7.5`)
+- Validar as entradas: nome obrigatório, idade maior que zero e nota entre 0 e 10
 
-## Duas versões
+## Três versões
 
-| Arquivo | Onde os dados ficam |
-|---|---|
-| `cadastro_alunos.py` | Numa lista, na memória. Os dados somem quando o programa é fechado. |
-| `cadastro_alunos_sqlite.py` | Num banco de dados SQLite (`escola.db`). Os dados continuam salvos entre uma execução e outra. Cada aluno tem um ID único, então editar e remover funcionam mesmo com nomes repetidos. |
+| Versão | Arquivos | Onde os dados ficam |
+|---|---|---|
+| Terminal com lista | `cadastro_alunos.py` | Na memória. Somem quando o programa é fechado. |
+| Terminal com banco | `cadastro_alunos_sqlite.py` | No banco SQLite (`escola.db`). |
+| Interface web | `app.py` (tela) e `banco.py` (dados) | No mesmo `escola.db`: o que é cadastrado no terminal aparece no site, e vice-versa. |
+
+O `escola.db` é criado automaticamente na primeira execução.
 
 ## Como executar
 
-Requer Python 3. Não é preciso instalar bibliotecas: o `sqlite3` já vem com o Python.
+**Versões de terminal:** requerem apenas o Python 3.
 
 ```bash
 python cadastro_alunos.py
 python cadastro_alunos_sqlite.py
 ```
 
-Na versão SQLite, o arquivo `escola.db` é criado automaticamente na primeira execução.
+**Interface web:** instale o Streamlit uma vez e depois inicie o app.
 
-## Próximos passos
+```bash
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
 
-- Interface web com Streamlit
+O navegador abre em `http://localhost:8501`. Para encerrar, use `Ctrl+C` no terminal.
+
+O app não tem login e, por isso, está configurado em `.streamlit/config.toml` para aceitar acessos apenas do próprio computador.
