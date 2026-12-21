@@ -70,7 +70,7 @@ def remover_aluno(aluno):
 
 # ---------- Topo da página ----------
 
-st.title("🎓 Cadastro de Alunos")
+st.title("🎓 Cadastro de Alunos da Escola PYTHON")
 
 alunos = banco.listar()
 media = banco.media_geral()
